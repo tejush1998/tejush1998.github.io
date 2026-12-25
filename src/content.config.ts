@@ -7,6 +7,7 @@ const posts = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
+    audio: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });

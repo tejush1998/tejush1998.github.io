@@ -28,6 +28,12 @@ const formattedDate = post.data.date.toLocaleDateString('en-US', {
     <div class="article-meta">
       {formattedDate} &middot; {readMinutes} min read
     </div>
+    {post.data.audio && (
+      <div class="audio-player">
+        <span class="audio-label">listen</span>
+        <audio controls preload="metadata" src={post.data.audio}></audio>
+      </div>
+    )}
     <Content />
 
     <div class="like-row">

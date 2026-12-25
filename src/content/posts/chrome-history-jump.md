@@ -2,6 +2,7 @@
 title: "Why chrome://history kept jumping back to the top (and a 3-line fix)"
 description: "Tracking down a 15-year-old Chromium bug, throwing away the first patch, and landing 3 lines of C++ without compiling locally."
 date: 2026-12-25
+audio: /audio/chrome-history-jump.mp3
 ---
 
 Every once in a while I'll go digging through my browser history for something I read a week or a month ago. For the last five years, the same infuriating thing would happen: I'd be miles down the page, scrolling through old entries, and out of nowhere the whole list would wipe itself and throw me back to the top.
