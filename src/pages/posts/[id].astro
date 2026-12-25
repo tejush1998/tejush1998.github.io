@@ -29,9 +29,26 @@ const formattedDate = post.data.date.toLocaleDateString('en-US', {
       {formattedDate} &middot; {readMinutes} min read
     </div>
     {post.data.audio && (
-      <div class="audio-player">
-        <span class="audio-label">listen</span>
-        <audio controls preload="metadata" src={post.data.audio}></audio>
+      <div class="audio-player" id="audio-player">
+        <audio id="essay-audio" preload="metadata" src={post.data.audio}></audio>
+        <button type="button" class="audio-btn" id="audio-toggle" aria-label="Play audio">
+          &#9654;
+        </button>
+        <span class="audio-time" id="audio-current">0:00</span>
+        <input
+          type="range"
+          class="audio-seek"
+          id="audio-seek"
+          min="0"
+          max="100"
+          value="0"
+          step="0.1"
+          aria-label="Seek audio"
+        />
+        <span class="audio-time" id="audio-duration">--:--</span>
+        <button type="button" class="audio-speed" id="audio-speed" aria-label="Playback speed">
+          1x
+        </button>
       </div>
     )}
     <Content />
@@ -53,6 +70,67 @@ const formattedDate = post.data.date.toLocaleDateString('en-US', {
 
   <script is:inline>
     (() => {
+      const audio = document.getElementById('essay-audio');
+      const toggleBtn = document.getElementById('audio-toggle');
+      const seek = document.getElementById('audio-seek');
+      const currentEl = document.getElementById('audio-current');
+      const durationEl = document.getElementById('audio-duration');
+      const speedBtn = document.getElementById('audio-speed');
+
+      if (audio && toggleBtn && seek && currentEl && durationEl && speedBtn) {
+        const speeds = [1, 1.25, 1.5, 2];
+        let speedIndex = 0;
+
+        const fmt = (sec) => {
+          if (!Number.isFinite(sec)) return '--:--';
+          const m = Math.floor(sec / 60);
+          const s = Math.floor(sec % 60);
+          return `${m}:${String(s).padStart(2, '0')}`;
+        };
+
+        const syncDuration = () => {
+          if (Number.isFinite(audio.duration) && audio.duration > 0) {
+            seek.max = String(audio.duration);
+            durationEl.textContent = fmt(audio.duration);
+          }
+        };
+
+        audio.addEventListener('loadedmetadata', syncDuration);
+        if (audio.readyState >= 1) syncDuration();
+
+        audio.addEventListener('timeupdate', () => {
+          seek.value = String(audio.currentTime);
+          currentEl.textContent = fmt(audio.currentTime);
+        });
+
+        audio.addEventListener('ended', () => {
+          toggleBtn.innerHTML = '&#9654;';
+          toggleBtn.setAttribute('aria-label', 'Play audio');
+        });
+
+        toggleBtn.addEventListener('click', () => {
+          if (audio.paused) {
+            audio.play();
+            toggleBtn.innerHTML = '&#10074;&#10074;';
+            toggleBtn.setAttribute('aria-label', 'Pause audio');
+          } else {
+            audio.pause();
+            toggleBtn.innerHTML = '&#9654;';
+            toggleBtn.setAttribute('aria-label', 'Play audio');
+          }
+        });
+
+        seek.addEventListener('input', () => {
+          audio.currentTime = Number(seek.value);
+        });
+
+        speedBtn.addEventListener('click', () => {
+          speedIndex = (speedIndex + 1) % speeds.length;
+          audio.playbackRate = speeds[speedIndex];
+          speedBtn.textContent = `${speeds[speedIndex]}x`;
+        });
+      }
+
       const button = document.getElementById('like-button');
       const countEl = document.getElementById('like-count');
       const iconEl = button?.querySelector('.like-icon');
