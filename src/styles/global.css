@@ -1,0 +1,260 @@
+:root {
+  --bg: #f7f2ed;
+  --bg-code: #efe9e1;
+  --ink: #1a1a1a;
+  --text: #2d2d2d;
+  --muted: #6b6660;
+  --link: #2f5d3a;
+  --link-hover: #1e4026;
+  --border: #e4ddd4;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --measure: 680px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 0 20px;
+  font-family: var(--font-sans);
+  line-height: 1.65;
+}
+
+.page {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 44px 0 72px;
+}
+
+/* Simple techie blog header */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 32px;
+}
+
+.site-brand {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-brand:hover {
+  color: var(--link);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Headings */
+h1 {
+  font-family: var(--font-serif);
+  font-size: 1.95rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+
+h2 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 34px 0 12px;
+}
+
+.article-body h2 {
+  font-size: 1.32rem;
+  margin: 34px 0 12px;
+}
+
+p {
+  margin: 0 0 18px;
+  font-size: 1.06rem;
+}
+
+.article-body p {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  line-height: 1.72;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: rgba(47, 93, 58, 0.35);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: var(--link-hover);
+  text-decoration-color: var(--link-hover);
+}
+
+.bio {
+  color: var(--text);
+  margin: 0 0 28px;
+  font-size: 1.04rem;
+}
+
+/* Writing list: classic monospace date + title */
+.post-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.post-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin: 0 0 10px;
+}
+
+.post-date {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.post-list a {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.post-list a:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+/* Plain bullet lists for open source & projects */
+.plain-list {
+  padding-left: 18px;
+  margin: 0;
+}
+
+.plain-list li {
+  margin: 0 0 8px;
+  font-size: 0.99rem;
+  line-height: 1.55;
+}
+
+.plain-list a {
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+}
+
+.plain-list a:hover {
+  color: var(--link);
+  text-decoration-color: var(--link);
+}
+
+/* Article metadata & code */
+.article-meta {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--bg-code);
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: var(--ink);
+}
+
+pre,
+pre.astro-code {
+  background: var(--bg-code) !important;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 14px 18px;
+  margin: 22px 0;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.88rem;
+}
+
+/* Minimal footer */
+.site-footer {
+  margin-top: 56px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.site-footer a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+@media (max-width: 560px) {
+  .page {
+    padding: 28px 0 56px;
+  }
+
+  .post-list li {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  h1 {
+    font-size: 1.65rem;
+  }
+}
