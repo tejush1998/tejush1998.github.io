@@ -59,6 +59,17 @@ body {
   color: var(--link);
 }
 
+.site-nav-home {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-nav-home:hover {
+  color: var(--ink);
+}
+
 .site-nav {
   display: flex;
   flex-wrap: wrap;
