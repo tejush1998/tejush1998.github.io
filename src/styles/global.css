@@ -235,6 +235,43 @@ pre code {
   font-size: 0.88rem;
 }
 
+/* Minimal like button */
+.like-row {
+  margin-top: 36px;
+}
+
+.like-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.like-button:hover {
+  color: var(--ink);
+  border-color: var(--muted);
+}
+
+.like-button.is-liked {
+  color: var(--link);
+  border-color: rgba(47, 93, 58, 0.45);
+  background: var(--bg-code);
+  cursor: default;
+}
+
+.like-icon {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
 /* Minimal footer */
 .site-footer {
   margin-top: 56px;

@@ -29,5 +29,75 @@ const formattedDate = post.data.date.toLocaleDateString('en-US', {
       {formattedDate} &middot; {readMinutes} min read
     </div>
     <Content />
+
+    <div class="like-row">
+      <button
+        type="button"
+        class="like-button"
+        id="like-button"
+        data-slug={post.id}
+        data-api="https://tejush-likes.tejush1998.workers.dev"
+        aria-label="Like this post"
+      >
+        <span class="like-icon" aria-hidden="true">&#9825;</span>
+        <span class="like-count" id="like-count">&middot;</span>
+      </button>
+    </div>
   </article>
+
+  <script is:inline>
+    (() => {
+      const button = document.getElementById('like-button');
+      const countEl = document.getElementById('like-count');
+      const iconEl = button?.querySelector('.like-icon');
+      if (!button || !countEl || !iconEl) return;
+
+      const slug = button.dataset.slug;
+      const apiBase = button.dataset.api;
+      const storageKey = `liked:${slug}`;
+
+      const markLiked = () => {
+        button.classList.add('is-liked');
+        button.setAttribute('aria-pressed', 'true');
+        iconEl.textContent = '\u2665';
+      };
+
+      if (localStorage.getItem(storageKey)) {
+        markLiked();
+      }
+
+      fetch(`${apiBase}/likes/${encodeURIComponent(slug)}`)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data && typeof data.likes === 'number') {
+            countEl.textContent = String(data.likes);
+          }
+        })
+        .catch(() => {
+          countEl.textContent = '0';
+        });
+
+      button.addEventListener('click', async () => {
+        if (localStorage.getItem(storageKey)) return;
+        const previous = Number(countEl.textContent) || 0;
+        markLiked();
+        countEl.textContent = String(previous + 1);
+        localStorage.setItem(storageKey, '1');
+
+        try {
+          const res = await fetch(`${apiBase}/likes/${encodeURIComponent(slug)}`, {
+            method: 'POST',
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (typeof data.likes === 'number') {
+              countEl.textContent = String(data.likes);
+            }
+          }
+        } catch {
+          // Keep optimistic state if offline
+        }
+      });
+    })();
+  </script>
 </Base>

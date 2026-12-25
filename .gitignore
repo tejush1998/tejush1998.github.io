@@ -1,4 +1,6 @@
 node_modules/
+likes-worker/node_modules/
+likes-worker/.wrangler/
 dist/
 .astro/
 .DS_Store

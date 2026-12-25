@@ -1,0 +1,7 @@
+name = "tejush-likes"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[[kv_namespaces]]
+binding = "LIKES"
+id = "0c82d7a4d6ce4006a6144ec6bb62df88"
