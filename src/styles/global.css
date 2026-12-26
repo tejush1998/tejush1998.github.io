@@ -41,13 +41,16 @@ body {
 .site-header {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 8px 16px;
   margin-bottom: 32px;
 }
 
 .site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-mono);
   font-size: 1.05rem;
   font-weight: 600;
@@ -55,8 +58,18 @@ body {
   text-decoration: none;
 }
 
+.site-brand-icon {
+  color: var(--link);
+  flex-shrink: 0;
+  transition: color 0.15s ease, transform 0.2s ease;
+}
+
 .site-brand:hover {
   color: var(--link);
+}
+
+.site-brand:hover .site-brand-icon {
+  transform: translateY(-1px);
 }
 
 .site-nav-home {
