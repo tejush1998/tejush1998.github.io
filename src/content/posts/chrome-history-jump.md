@@ -1,6 +1,6 @@
 ---
 title: "Why chrome://history kept jumping back to the top (and a 3-line fix)"
-description: "Tracking down a 15-year-old Chromium bug, throwing away the first patch, and landing 3 lines of C++ without compiling locally."
+description: "Tracking down a 15-year-old Chromium bug."
 date: 2026-12-25
 audio: /audio/chrome-history-jump.mp3
 ---

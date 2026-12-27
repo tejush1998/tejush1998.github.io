@@ -22,7 +22,14 @@ const formattedDate = post.data.date.toLocaleDateString('en-US', {
 });
 ---
 
-<Base title={`${post.data.title} — Tejush`} description={post.data.description} backLink={true}>
+<Base
+  title={`${post.data.title} — Tejush`}
+  description={post.data.description}
+  image={post.data.image ?? `/og/${post.id}.png`}
+  type="article"
+  publishedTime={post.data.date.toISOString()}
+  backLink={true}
+>
   <article class="article-body">
     <h1>{post.data.title}</h1>
     <div class="article-meta">
