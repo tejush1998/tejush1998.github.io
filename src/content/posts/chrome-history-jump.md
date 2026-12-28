@@ -43,4 +43,4 @@ Three lines of C++ and a short unit test. I uploaded [CL 8978045](https://chromi
 
 I get why people are tired of AI-generated pull requests. Patches from someone who hasn't read the code waste maintainers' time, and the agent's first patch here would have been one of them.
 
-At the same time, working with coding agents over the last year has given me a lot more nerve about jumping into unfamiliar codebases. For me, agents mostly just removed the wall between being annoyed by something and actually trying to fix it. When Chrome 162 ships in February, a tiny bug that has been resetting people's scroll bars since June 9, 2011 is finally going to stop happening.
+At the same time, working with coding agents over the last year has given me a lot more nerve about jumping into unfamiliar codebases. For me, they have removed the wall between being annoyed by something and actually trying to fix it. So when Chrome 162 ships in February, a tiny bug that has been resetting people's scroll bars since June 9, 2011 is finally going to stop happening.
