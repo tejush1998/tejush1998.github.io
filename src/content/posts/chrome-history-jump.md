@@ -13,7 +13,7 @@ The git history goes back even further. Someone actually fixed an [early 2010 ve
 
 ## Why nobody could reproduce it
 
-I finally got annoyed enough to ask Claude to look into it. Brave uses Chromium's history code unchanged, and the cause was pretty simple.
+I finally got annoyed enough and had Claude look into it. Brave uses Chromium's history code unchanged, and the cause was pretty simple.
 
 Chromium keeps 90 days of local history. Every 30 seconds to 5 minutes, a background job wakes up and deletes visits that have just aged past 90 days. Whenever *anything* gets deleted from history, Chromium notifies `chrome://history`, and the page reacts by throwing away everything you've scrolled through and reloading from the top.
 
@@ -21,11 +21,11 @@ Of course QA could never reproduce it, which is why most of those reports were c
 
 ## Throwing away the first patch
 
-A couple of weeks went by without much happening on the bug, so I figured, why not try fixing it myself? I knew Chromium was open source, though I honestly didn't expect they'd take a patch from a random first-time contributor (irrational, I know).
+A couple of weeks went by without much happening on the bug, so I figured, why not try fixing it myself? I knew Chromium was open source, though I honestly didn't expect they'd take a patch from a random first-time contributor.
 
 There was also a practical constraint: I'm on an 8 GB MacBook Air, which has no chance of compiling Chromium's C++ engine. So the first patch the agent wrote stayed completely in TypeScript. If a deletion arrived while you were scrolled down, it would just hold off on reloading until you scrolled back to the top.
 
-Earlier open-source PRs had taught me to understand the original author's intent before changing anything, so I stopped and asked: why does the page reload on deletions at all?
+Earlier open-source PRs had drilled it into me to understand the original author's intent before changing anything, so I stopped and asked: why does the page reload on deletions at all?
 
 Privacy, as it turns out. If you delete a site in another tab, or wipe history from another synced device, an open `chrome://history` tab shouldn't keep showing what you just erased. Deferring reloads in the UI would have broken that.
 
@@ -41,6 +41,6 @@ Three lines of C++ and a short unit test. I uploaded [CL 8978045](https://chromi
 
 ## Closing thoughts on agents
 
-I get why people are tired of AI-generated pull requests. Drive-by patches from someone who hasn't read the code waste maintainers' time, and the agent's first patch here would have been one of them.
+I get why people are tired of AI-generated pull requests. Patches from someone who hasn't read the code waste maintainers' time, and the agent's first patch here would have been one of them.
 
 At the same time, working with coding agents over the last year has given me a lot more nerve about jumping into unfamiliar codebases. For me, agents mostly just removed the wall between being annoyed by something and actually trying to fix it. When Chrome 162 ships in February, a tiny bug that has been resetting people's scroll bars since June 9, 2011 is finally going to stop happening.
