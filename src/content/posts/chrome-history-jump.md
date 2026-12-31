@@ -23,7 +23,7 @@ Of course QA could never reproduce it, which is why most of those reports were c
 
 A couple of weeks went by without much happening on the bug, so I figured, why not try fixing it myself? I knew Chromium was open source, though I honestly didn't expect they'd take a patch from a random first-time contributor.
 
-There was also a practical constraint: I'm on an 8 GB MacBook Air, which has no chance of compiling Chromium's C++ engine. So the first patch the agent wrote stayed completely in TypeScript. If a deletion arrived while you were scrolled down, it would just hold off on reloading until you scrolled back to the top.
+There was also a practical constraint: I'm on an 8 GB MacBook Air with 30 GB free SSD, which has no chance of compiling Chromium's C++ engine. So the first patch the agent wrote stayed completely in TypeScript. If a deletion arrived while you were scrolled down, it would just hold off on reloading until you scrolled back to the top.
 
 Earlier open-source PRs had drilled it into me to understand the original author's intent before changing anything, so I stopped and asked: why does the page reload on deletions at all?
 
